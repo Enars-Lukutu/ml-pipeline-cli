@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+
+.venv/
+venv/
+env/
+
+.ipynb_checkpoints/
+
+# Generated preprocessing outputs
+data/iris_data.csv
+data/iris_label.csv
+data/telco*
+
+# Local model artifacts
+*.pt
+*.pth
+*.keras
