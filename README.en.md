@@ -164,7 +164,7 @@ ml-pipeline-cli/
 │   └── display.py           # Tables and plots (rich, matplotlib)
 ├── data/                    # Datasets
 ├── requirements.txt
-├── README.md                # French TP guide
+├── README.md                # French documentation
 └── README.en.md             # English project guide
 ```
 
