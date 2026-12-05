@@ -40,7 +40,7 @@ Running a quick ML experiment usually means rewriting the same boilerplate: load
 ## Installation
 
 ```bash
-git clone https://github.com/<your-username>/ml-pipeline-cli.git
+git clone https://github.com/Enars-Lukutu/ml-pipeline-cli.git
 cd ml-pipeline-cli
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
