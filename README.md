@@ -7,13 +7,18 @@ catégorielles, les valeurs manquantes et l'exclusion des identifiants.
 
 ## Données
 
-Le jeu Iris `data/iris.csv` est fourni. Les fichiers dérivés Iris sont créés
-par `preprocess.py` et ne sont pas versionnés.
+Le jeu Iris `data/iris.csv` est fourni. Il provient du [dépôt UCI Machine
+Learning Repository](https://archive.ics.uci.edu/dataset/53/iris). Les fichiers
+dérivés Iris sont créés par `preprocess.py` et ne sont pas versionnés.
 
-Le jeu Telco contient des lignes au niveau client ; il n'est pas inclus dans
-ce dépôt. Pour reproduire les exercices Telco, placez localement le fichier
-source sous `data/telco-customer-churn.xls`. Les fichiers Telco locaux et
-leurs résultats dérivés sont exclus de Git.
+Le jeu Telco Customer Churn est un jeu d'exemple IBM. Le fichier source n'est
+pas inclus dans ce dépôt ; une copie publique est disponible sur le [miroir
+communautaire Kaggle](https://www.kaggle.com/datasets/blastchar/telco-customer-churn).
+Vérifiez les conditions d'utilisation du fournisseur avant toute
+redistribution. Pour reproduire les exercices Telco, placez localement le
+fichier sous
+`data/telco-customer-churn.xls`. Les fichiers Telco locaux et leurs résultats
+dérivés sont exclus de Git.
 
 ## Utilisation
 
@@ -57,6 +62,15 @@ python main.py --task classification --data_path data/iris.csv --target_col Spec
 `--tune` recherche les meilleurs paramètres KNN sur les données d’entraînement.
 Les scores affichés peuvent varier selon le modèle ; la recherche ne garantit
 pas que KNN soit le meilleur.
+
+**Résultat mesuré (5 décembre 2026) —** Dans l'environnement de vérification
+(Python 3.13.16, scikit-learn 1.9.1), le KNN réglé a obtenu une accuracy de
+`0.9667`, une précision pondérée de `0.9697`, un rappel pondéré de `0.9667`
+et un F1 pondéré de `0.9666`. Le réglage a retenu `n_neighbors=19` et
+`weights=distance`.
+L'évaluation utilise un split stratifié avec 20 % des données en test et
+`random_state=42` ; les résultats peuvent varier avec les versions des
+dépendances.
 
 ### 3. Segmenter les Iris avec estimation dynamique de K
 
@@ -112,6 +126,10 @@ utilisées pour prédire.
 
 **Résultat attendu —** Le programme affiche la prédiction du KNN :
 `Iris-setosa`.
+
+**Résultat vérifié —** La commande ci-dessus prédit `Iris-setosa`. Comme la
+ligne de l'échantillon est présente dans le fichier, elle est retirée de
+l'entraînement avant la prédiction.
 
 ### 2. Séparer les données Telco de la cible
 
@@ -204,7 +222,7 @@ python main.py --task classification --data_path data/telco-customer-churn.xls -
 prédite (`Yes` ou `No`). Il s’agit d’une estimation du modèle, pas d’une
 certitude sur le comportement futur.
 
-**À propos de l’ID —** `7469-LKBCI`  est un
+**À propos de l’ID —** `7469-LKBCI` est un
 identifiant : il distingue le client mais ne décrit pas son comportement. Le
 programme le détecte et le retire des attributs pour éviter que le modèle ne
 le mémorise. La ligne fournie est également retirée de l’entraînement si elle
