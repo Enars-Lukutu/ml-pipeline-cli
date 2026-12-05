@@ -209,3 +209,8 @@ est présente dans les données.
 - Une anomalie ne signifie pas automatiquement qu’un client va résilier.
 - Pour Telco, examiner `Recall Yes` et la matrice de confusion : l’accuracy
   seule peut masquer les clients churners manqués.
+
+## Remerciements
+
+La mise en ligne initiale du dépôt sur GitHub a été réalisée avec l’aide de
+GitHub Copilot.
