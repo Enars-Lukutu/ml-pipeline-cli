@@ -5,6 +5,9 @@ de régression, segmenter des données, détecter des anomalies et réduire leur
 dimension. Le prétraitement prend en charge les colonnes numériques et
 catégorielles, les valeurs manquantes et l'exclusion des identifiants.
 
+La [documentation en anglais](README.en.md) conserve le guide du dépôt
+GitHub.
+
 ## Données
 
 Le jeu Iris `data/iris.csv` est fourni. Il provient du [dépôt UCI Machine
@@ -19,6 +22,9 @@ redistribution. Pour reproduire les exercices Telco, placez localement le
 fichier sous
 `data/telco-customer-churn.xls`. Les fichiers Telco locaux et leurs résultats
 dérivés sont exclus de Git.
+
+La licence MIT couvre le code du projet ; les jeux de données tiers restent
+soumis aux conditions de leurs sources.
 
 ## Utilisation
 
@@ -157,6 +163,12 @@ impute les valeurs manquantes, encode les catégories et standardise les
 attributs numériques. En classification, les transformations sont ajustées sur
 le jeu d’entraînement seulement. `Churn` reste la cible et n’est pas transformée
 en attribut.
+
+**Résultat mesuré (5 décembre 2026) —** Sur le jeu Telco local, le Random
+Forest a obtenu une accuracy de `0.7800`, un F1 pondéré de `0.7712` et un
+Recall Yes de `0.4813`. La matrice de confusion (lignes/colonnes `No`, `Yes`)
+était `[[919, 116], [194, 180]]`. Le jeu source n'est pas versionné ; ces
+résultats dépendent de la version des données et des bibliothèques.
 
 ### 4. Régler epochs et learning rate depuis la console
 
